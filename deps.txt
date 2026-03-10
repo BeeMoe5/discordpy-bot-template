@@ -1,0 +1,6 @@
+discord.py
+python-dotenv
+uvloop
+aiodns
+loguru
+pydantic
