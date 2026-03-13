@@ -4,3 +4,5 @@ pycache
 poetry.lock
 .env
 .idea
+logs
+pyproject.toml

@@ -3,4 +3,4 @@ python-dotenv
 uvloop
 aiodns
 loguru
-pydantic
+pydantic-settings
