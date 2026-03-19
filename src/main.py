@@ -16,7 +16,6 @@ async def main():
     setup_logging()
     async with bot:
         await bot.start(config.BOT_TOKEN)
-        logger.success("Bot is running!")
 
 
 if __name__ == "__main__":

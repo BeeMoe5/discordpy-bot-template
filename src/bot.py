@@ -11,20 +11,17 @@ class Bot(commands.Bot):
         self.run_once: bool = False
 
     async def on_ready(self):
+        pass
+
+    @logger.catch
+    async def load_cogs(self):
+        for filename in os.listdir('./src/cogs'):
+            if filename.endswith('.py'):
+                await self.load_extension(f'cogs.{filename[:-3]}')
+                logger.success(f'Loaded cog {filename}')
+
+    async def setup_hook(self):
         logger.success(f'Logged in as {self.user} (ID: {self.user.id})')
         if not self.run_once:
             await self.load_cogs()
-            # await self.tree.sync()
             self.run_once = True
-
-    # async def on_interaction(self, interaction: discord.Interaction):
-    #     print(f"Interaction received: {interaction}")
-
-    async def load_cogs(self):
-        for filename in os.listdir('./cogs'):
-            if filename.endswith('.py'):
-                try:
-                    await self.load_extension(f'cogs.{filename[:-3]}')
-                    logger.success(f'Loaded cog {filename}')
-                except Exception as e:
-                    logger.error(f'Failed to load cog {filename}: {e}')
